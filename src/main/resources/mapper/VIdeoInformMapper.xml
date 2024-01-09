@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nexmotion.insertdata.videoInform.VideoInformMapper">
+
+    <insert id="insertVideoInform" parameterType="java.util.List">
+        /*VideoInformMapper.insertVideoInform Query*/
+        INSERT
+        INTO videoinform
+        (seqno
+        ,userid
+        ,typeuse
+        ,typesupport
+        ,typeopened
+        ,typeofdestroy
+        ,username
+        ,purpose
+        ,regdate
+        ,managerid
+        ,managername
+        ,requestername
+        ,basisforuse
+        ,typeofuse
+        ,destroydate
+        ,destructiondate
+        ,result
+        ,filename
+        ,resultprocess
+        ,destructionprocess)
+        VALUES
+     <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.seqno}
+         ,#{item.userid}
+         ,#{item.typeuse}
+         ,#{item.typesupport}
+         ,#{item.typeopened}
+         ,#{item.typeofdestroy}
+         ,#{item.username}
+         ,#{item.purpose}
+         ,now()
+         ,#{item.managerid}
+         ,#{item.managername}
+         ,#{item.requestername}
+         ,#{item.basisforuse}
+         ,#{item.typeofuse}
+         ,now()
+         ,now()
+         ,#{item.result}
+         ,#{item.filename}
+         ,#{item.resultprocess}
+         ,#{item.destructionprocess}
+            )
+        </foreach>
+    </insert>
+
+</mapper>
