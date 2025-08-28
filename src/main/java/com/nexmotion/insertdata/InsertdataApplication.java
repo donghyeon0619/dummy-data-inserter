@@ -1,7 +1,7 @@
 package com.nexmotion.insertdata;
 
-import com.nexmotion.insertdata.videoInform.VideoInform;
-import com.nexmotion.insertdata.videoInform.VideoInformService;
+import com.nexmotion.insertdata.post.Post;
+import com.nexmotion.insertdata.post.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -17,7 +17,7 @@ import java.util.Random;
 public class InsertdataApplication implements CommandLineRunner {
 
 	@Autowired
-	private VideoInformService videoInformService;
+	private PostService postService;
 
 	@Value("${mysql.dummy}")
 	private int dummy;
@@ -26,51 +26,41 @@ public class InsertdataApplication implements CommandLineRunner {
 	private int repeat;
 
 	public void insertDummyData() throws Exception {
-		List<VideoInform> list = new ArrayList<>();
+		List<Post> list = new ArrayList<>();
 
 		Random random = new Random();
 
 		for (int i =0; i < dummy; i++){
-			VideoInform videoInform = new VideoInform();
-			videoInform.setUserid("userid" + random.nextInt());
-			videoInform.setTypeuse(1);
-			videoInform.setTypesupport(0);
-			videoInform.setTypeopened(0);
-			videoInform.setTypeofdestroy(0);
-			videoInform.setUsername("username" + random.nextInt() + random.nextDouble());
-			videoInform.setPurpose("purpose" + random.nextInt() + random.nextDouble());
-			videoInform.setManagerid("managerid" + random.nextInt() + random.nextDouble());
-			videoInform.setManagername("managername" + random.nextInt() + random.nextDouble());
-			videoInform.setRequestername("requestername" + random.nextInt() + random.nextDouble());
-			videoInform.setBasisforuse("basisforuse" + random.nextInt() + random.nextDouble());
-			videoInform.setTypeofuse("typeofuse" + random.nextInt() + random.nextDouble());
-			videoInform.setResult("result" + random.nextInt() + random.nextDouble());
-			videoInform.setFilename("filename" + random.nextInt() + random.nextDouble());
-			videoInform.setResultprocess("resultprocess" + random.nextInt() + random.nextDouble());
-			videoInform.setDestructionprocess("destructionprocess" + random.nextInt() + random.nextDouble());
+		Post post = new Post();
+		post.setBoardcode(1);
+		post.setPostauthor("author"+random.nextInt());
+		post.setPosttitle("title"+random.nextInt());
+		post.setPostcontent("content"+random.nextInt());
+		post.setPosthit(0);
+		post.setPostdeleteyn("N");
 
-			list.add(videoInform);
+		list.add(post);
 		}
-		videoInformService.insertVideoInform(list);
+		postService.insertPost(list);
 	}
 	@Override
 	public void run(String... args) throws Exception {
 
-		StopWatch stopWatch = new StopWatch();
+			StopWatch stopWatch = new StopWatch();
 
-		stopWatch.start();
+			stopWatch.start();
 
-		for (int i = 0; i < repeat; i++) {
+			for (int i = 0; i < repeat; i++) {
 			insertDummyData();
-		}
+			}
 
-		stopWatch.stop();
-		System.err.println("수행시간 >>>>>>>>" + stopWatch.getTotalTimeSeconds());
+			stopWatch.stop();
+			System.err.println("수행시간 >>>>>>>>" + stopWatch.getTotalTimeSeconds());
 	}
 
 	public static void main(String[] args) {
 
-		SpringApplication.run(InsertdataApplication.class, args);
+			SpringApplication.run(InsertdataApplication.class, args);
 	}
 
 }
